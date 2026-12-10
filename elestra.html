@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELEKSTRA - Your Complete Electronics Universe</title>
+  <meta name="description" content="ELEKSTRA is a complete electronics learning, components, Arduino, projects, PCB, calculators and technical resource platform." />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root{
+      --bg:#020817;
+      --panel:#07111f;
+      --panel2:#0b1728;
+      --card:#0d1b2e;
+      --cyan:#21e7ff;
+      --blue:#3b82f6;
+      --violet:#7c3aed;
+      --green:#35ffc7;
+      --text:#eef8ff;
+      --muted:#9fb2c8;
+      --line:rgba(110,231,255,.18);
+      --glow:0 0 40px rgba(33,231,255,.24);
+      --radius:24px;
+      --max:1240px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 10%,rgba(33,231,255,.14),transparent 28%),
+        radial-gradient(circle at 85% 8%,rgba(124,58,237,.18),transparent 30%),
+        linear-gradient(180deg,#020817 0%,#030b18 48%,#01040b 100%);
+      overflow-x:hidden;
+    }
+    body:before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.35;
+      background-image:
+        linear-gradient(rgba(33,231,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg,rgba(33,231,255,.055) 1px, transparent 1px);
+      background-size:42px 42px;
+      mask-image:linear-gradient(to bottom,black,transparent 80%);
+      z-index:-2;
+    }
+    body:after{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(90deg,transparent 0 48%,rgba(33,231,255,.08) 49%,transparent 50% 100%),
+        radial-gradient(circle at center,transparent 45%,rgba(0,0,0,.45));
+      opacity:.35;
+      z-index:-1;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,select{font:inherit}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+    .announcement{
+      border-bottom:1px solid var(--line);
+      background:rgba(3,10,24,.78);
+      backdrop-filter:blur(18px);
+      color:#bdefff;
+      font-size:13px;
+      text-align:center;
+      padding:10px 16px;
+    }
+    header{
+      position:sticky;
+      top:0;
+      z-index:50;
+      background:rgba(2,8,23,.78);
+      backdrop-filter:blur(22px);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      max-width:var(--max);
+      margin:auto;
+      padding:15px 22px;
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:11px;
+      min-width:max-content;
+    }
+    .logo{
+      width:42px;height:42px;
+      border-radius:14px;
+      background:linear-gradient(135deg,var(--cyan),var(--blue) 55%,var(--violet));
+      box-shadow:var(--glow);
+      display:grid;
+      place-items:center;
+      color:#00111c;
+      font-family:Space Grotesk,sans-serif;
+      font-weight:800;
+      letter-spacing:-.06em;
+    }
+    .brand-text strong{
+      display:block;
+      font-family:Space Grotesk,sans-serif;
+      font-size:21px;
+      letter-spacing:.05em;
+    }
+    .brand-text span{font-size:11px;color:var(--muted)}
+    .navlinks{
+      display:flex;
+      align-items:center;
+      gap:4px;
+      flex:1;
+      justify-content:center;
+    }
+    .navlinks a{
+      padding:10px 10px;
+      border-radius:999px;
+      color:#cfe4f9;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .navlinks a:hover{background:rgba(33,231,255,.09);color:white}
+    .nav-actions{display:flex;gap:9px;align-items:center}
+    .icon-btn,.btn{
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:white;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+    .icon-btn{width:42px;height:42px;display:grid;place-items:center}
+    .btn{
+      padding:12px 17px;
+      font-weight:700;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+    }
+    .btn:hover,.icon-btn:hover{transform:translateY(-1px);border-color:rgba(33,231,255,.55);box-shadow:0 0 22px rgba(33,231,255,.15)}
+    .btn.primary{
+      background:linear-gradient(135deg,var(--cyan),var(--blue));
+      color:#001020;
+      border-color:transparent;
+      box-shadow:0 10px 30px rgba(33,231,255,.22);
+    }
+    .btn.ghost{background:rgba(255,255,255,.045)}
+    .menu-toggle{display:none}
+    .hero{
+      min-height:calc(100vh - 104px);
+      display:grid;
+      align-items:center;
+      padding:58px 0 30px;
+      position:relative;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.02fr .98fr;
+      gap:46px;
+      align-items:center;
+    }
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:8px 12px;
+      border:1px solid var(--line);
+      background:rgba(33,231,255,.06);
+      color:#bff6ff;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:700;
+      margin-bottom:20px;
+    }
+    .pulse{
+      width:8px;height:8px;border-radius:50%;
+      background:var(--green);
+      box-shadow:0 0 18px var(--green);
+    }
+    h1,h2,h3{
+      font-family:Space Grotesk,sans-serif;
+      margin:0;
+      letter-spacing:-.04em;
+    }
+    h1{
+      font-size:clamp(44px,7vw,88px);
+      line-height:.94;
+      max-width:820px;
+    }
+    .gradient-text{
+      background:linear-gradient(120deg,#fff 5%,#9bf3ff 42%,#76a8ff 75%,#c4b5fd);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+    .hero p{
+      margin:22px 0 0;
+      max-width:680px;
+      color:#b7c8dc;
+      font-size:18px;
+      line-height:1.7;
+    }
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .proof{
+      margin-top:26px;
+      display:flex;
+      gap:18px;
+      flex-wrap:wrap;
+      color:#b9cada;
+      font-size:14px;
+    }
+    .proof strong{color:white}
+    .hero-panel{
+      position:relative;
+      min-height:560px;
+      border:1px solid var(--line);
+      border-radius:34px;
+      background:
+        linear-gradient(180deg,rgba(33,231,255,.08),rgba(124,58,237,.05)),
+        rgba(6,15,29,.72);
+      box-shadow:0 40px 100px rgba(0,0,0,.45),var(--glow);
+      overflow:hidden;
+    }
+    .hero-panel:before{
+      content:"";
+      position:absolute;inset:-2px;
+      background:
+        radial-gradient(circle at 35% 25%,rgba(33,231,255,.27),transparent 25%),
+        radial-gradient(circle at 70% 70%,rgba(124,58,237,.32),transparent 28%);
+      filter:blur(20px);
+      opacity:.8;
+    }
+    .circuit-board{
+      position:absolute;
+      inset:20px;
+      border-radius:28px;
+      background:#061323;
+      border:1px solid rgba(33,231,255,.22);
+      overflow:hidden;
+    }
+    .circuit-board svg{width:100%;height:100%;display:block}
+    .floating-card{
+      position:absolute;
+      padding:14px;
+      border:1px solid var(--line);
+      background:rgba(7,18,34,.82);
+      backdrop-filter:blur(14px);
+      border-radius:18px;
+      box-shadow:0 16px 40px rgba(0,0,0,.35);
+      animation:float 5s ease-in-out infinite;
+      z-index:2;
+    }
+    .floating-card strong{display:block;font-size:13px}
+    .floating-card span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+    .fc1{top:46px;left:36px}
+    .fc2{right:34px;top:160px;animation-delay:-1.6s}
+    .fc3{bottom:58px;left:38px;animation-delay:-2.7s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+    .section{padding:88px 0}
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:24px;
+      margin-bottom:28px;
+    }
+    .section-head h2{font-size:clamp(32px,4vw,54px);line-height:1}
+    .section-head p{max-width:610px;color:var(--muted);line-height:1.65;margin:12px 0 0}
+    .search-shell{
+      border:1px solid var(--line);
+      border-radius:28px;
+      background:linear-gradient(180deg,rgba(14,28,50,.8),rgba(6,15,29,.8));
+      padding:18px;
+      box-shadow:0 25px 80px rgba(0,0,0,.3);
+    }
+    .search-row{
+      display:grid;
+      grid-template-columns:1fr auto auto;
+      gap:12px;
+    }
+    .input{
+      width:100%;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      color:white;
+      border-radius:16px;
+      padding:15px 16px;
+      outline:none;
+    }
+    .input:focus{border-color:rgba(33,231,255,.6);box-shadow:0 0 0 4px rgba(33,231,255,.08)}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .tab{
+      padding:9px 12px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.035);
+      color:#cce0f2;
+      border-radius:999px;
+      cursor:pointer;
+      font-size:13px;
+    }
+    .tab.active{background:rgba(33,231,255,.14);color:white;border-color:rgba(33,231,255,.5)}
+    .grid{display:grid;gap:18px}
+    .grid-4{grid-template-columns:repeat(4,1fr)}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    .card{
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background:linear-gradient(180deg,rgba(13,27,46,.82),rgba(7,16,30,.82));
+      padding:22px;
+      box-shadow:0 18px 50px rgba(0,0,0,.22);
+      transition:.25s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform:translateY(-5px);border-color:rgba(33,231,255,.45);box-shadow:0 25px 80px rgba(33,231,255,.1)}
+    .card:before{
+      content:"";
+      position:absolute;
+      inset:auto -30% -60% -30%;
+      height:130px;
+      background:radial-gradient(circle,rgba(33,231,255,.12),transparent 60%);
+      opacity:0;
+      transition:.25s ease;
+    }
+    .card:hover:before{opacity:1}
+    .icon{
+      width:48px;height:48px;
+      border-radius:16px;
+      display:grid;
+      place-items:center;
+      color:#00131f;
+      background:linear-gradient(135deg,var(--cyan),#80f7ff);
+      margin-bottom:18px;
+      box-shadow:0 0 28px rgba(33,231,255,.2);
+    }
+    .card h3{font-size:22px;margin-bottom:10px}
+    .card p{color:var(--muted);line-height:1.62;margin:0 0 16px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:7px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:#c8d9eb;
+      background:rgba(255,255,255,.035);
+      font-size:12px;
+    }
+    .roadmap{
+      position:relative;
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .step-num{
+      font-family:Space Grotesk,sans-serif;
+      font-size:44px;
+      line-height:1;
+      color:rgba(33,231,255,.42);
+      margin-bottom:14px;
+    }
+    .board-card{
+      min-height:290px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+    .chip{
+      width:100%;
+      height:126px;
+      border-radius:18px;
+      border:1px solid rgba(33,231,255,.2);
+      background:
+        radial-gradient(circle at 20% 30%,rgba(33,231,255,.25),transparent 18%),
+        linear-gradient(135deg,#071426,#0d2342);
+      position:relative;
+      overflow:hidden;
+      margin-bottom:18px;
+    }
+    .chip:before{
+      content:"";
+      position:absolute;
+      left:50%;
+      top:50%;
+      width:84px;
+      height:84px;
+      transform:translate(-50%,-50%);
+      border-radius:18px;
+      background:#07111f;
+      border:2px solid rgba(33,231,255,.42);
+      box-shadow:inset 0 0 18px rgba(33,231,255,.18),0 0 28px rgba(33,231,255,.16);
+    }
+    .chip:after{
+      content:"";
+      position:absolute;
+      inset:16px;
+      background:
+        linear-gradient(90deg,transparent 0 22%,rgba(33,231,255,.4) 23% 24%,transparent 25% 100%),
+        linear-gradient(transparent 0 48%,rgba(33,231,255,.32) 49% 50%,transparent 51%);
+      opacity:.6;
+    }
+    .project{
+      display:grid;
+      grid-template-columns:120px 1fr;
+      gap:18px;
+      align-items:center;
+    }
+    .project-art{
+      height:120px;
+      border-radius:22px;
+      border:1px solid var(--line);
+      background:
+        linear-gradient(135deg,rgba(33,231,255,.16),rgba(124,58,237,.12)),
+        url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80") center/cover;
+      mix-blend-mode:screen;
+      opacity:.95;
+    }
+    .calc-box{
+      display:grid;
+      grid-template-columns:.9fr 1.1fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .result{
+      border:1px solid rgba(53,255,199,.28);
+      background:rgba(53,255,199,.06);
+      border-radius:22px;
+      padding:22px;
+    }
+    .result .big{
+      font-family:Space Grotesk,sans-serif;
+      font-size:42px;
+      color:#9bffe7;
+      margin:8px 0;
+    }
+    .assistant{
+      display:grid;
+      grid-template-columns:.85fr 1.15fr;
+      gap:18px;
+    }
+    .chat{
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(255,255,255,.035);
+      padding:18px;
+    }
+    .bubble{
+      padding:13px 15px;
+      border-radius:16px;
+      margin:10px 0;
+      max-width:88%;
+      line-height:1.5;
+      color:#d9e8f7;
+    }
+    .bubble.ai{background:rgba(33,231,255,.09);border:1px solid rgba(33,231,255,.2)}
+    .bubble.user{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.3);margin-left:auto}
+    .footer{
+      border-top:1px solid var(--line);
+      background:#020713;
+      padding:54px 0 30px;
+    }
+    .footer-grid{
+      display:grid;
+      grid-template-columns:1.4fr repeat(4,1fr);
+      gap:28px;
+    }
+    .footer h4{margin:0 0 14px;font-family:Space Grotesk,sans-serif}
+    .footer a,.footer p{display:block;color:var(--muted);font-size:14px;line-height:1.9;margin:0}
+    .modal,.search-modal{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.72);
+      backdrop-filter:blur(14px);
+      display:none;
+      place-items:center;
+      z-index:100;
+      padding:18px;
+    }
+    .modal.active,.search-modal.active{display:grid}
+    .modal-card{
+      width:min(760px,100%);
+      max-height:88vh;
+      overflow:auto;
+      border:1px solid var(--line);
+      background:linear-gradient(180deg,#081629,#030a16);
+      border-radius:28px;
+      padding:24px;
+      box-shadow:0 30px 120px rgba(0,0,0,.6);
+    }
+    .modal-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+    .close{background:none;border:1px solid var(--line);color:white;border-radius:50%;width:40px;height:40px;cursor:pointer}
+    .results{display:grid;gap:10px;margin-top:16px}
+    .result-row{
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.035);
+      cursor:pointer;
+    }
+    .result-row:hover{border-color:rgba(33,231,255,.45)}
+    .mobile-panel{
+      display:none;
+      border-top:1px solid var(--line);
+      padding:12px 22px 18px;
+      background:rgba(2,8,23,.96);
+    }
+    .mobile-panel a{display:block;padding:12px;border-bottom:1px solid rgba(255,255,255,.06);color:#d7e8f8}
+    .tiny{font-size:12px;color:var(--muted)}
+    .divider{height:1px;background:var(--line);margin:18px 0}
+    .table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}
+    .table th,.table td{border-bottom:1px solid var(--line);padding:12px;text-align:left;color:#dcecff;font-size:14px}
+    .table th{color:#aeefff;background:rgba(33,231,255,.07)}
+    .auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:1100px){
+      .navlinks{display:none}
+      .menu-toggle{display:grid}
+      .hero-grid,.calc-box,.assistant{grid-template-columns:1fr}
+      .hero{padding-top:36px}
+      .hero-panel{min-height:430px}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+    }
+    @media(max-width:760px){
+      .announcement{font-size:12px}
+      .nav{padding:12px 16px}
+      .brand-text span{display:none}
+      .nav-actions .auth-login{display:none}
+      .hero{min-height:auto;padding:34px 0}
+      .hero-panel{min-height:360px;border-radius:26px}
+      .floating-card{padding:10px}
+      .fc2{top:115px}
+      .section{padding:58px 0}
+      .section-head{display:block}
+      .search-row{grid-template-columns:1fr}
+      .grid-4,.grid-3,.grid-2,.roadmap{grid-template-columns:1fr}
+      .project{grid-template-columns:1fr}
+      .project-art{height:170px}
+      .footer-grid{grid-template-columns:1fr}
+      .auth-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">ELEKSTRA – Explore. Learn. Build. Innovate. New: working calculators, component search and AI learning assistant demo.</div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#home" aria-label="ELEKSTRA home">
+        <span class="logo">E</span>
+        <span class="brand-text"><strong>ELEKSTRA</strong><span>Your Complete Electronics Universe</span></span>
+      </a>
+
+      <div class="navlinks" aria-label="Main navigation">
+        <a href="#learn">Learn Electronics</a>
+        <a href="#components">Components Library</a>
+        <a href="#boards">Arduino & Boards</a>
+        <a href="#projects">Projects Hub</a>
+        <a href="#circuits">Circuit Diagrams</a>
+        <a href="#lab">Electronics Lab</a>
+        <a href="#pcb">PCB Design</a>
+        <a href="#calculators">Calculators</a>
+        <a href="#study">Study Materials</a>
+        <a href="#career">Career</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openSearch()" aria-label="Open global search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M10.8 18.2a7.4 7.4 0 1 1 0-14.8 7.4 7.4 0 0 1 0 14.8Zm6-1.4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="btn ghost auth-login" onclick="openAuth('login')">Login</button>
+        <button class="btn primary" onclick="openAuth('register')">Register</button>
+        <button class="icon-btn menu-toggle" onclick="toggleMobile()" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobilePanel" class="mobile-panel">
+      <a href="#learn" onclick="toggleMobile()">Learn Electronics</a>
+      <a href="#components" onclick="toggleMobile()">Components Library</a>
+      <a href="#boards" onclick="toggleMobile()">Arduino & Boards</a>
+      <a href="#projects" onclick="toggleMobile()">Projects Hub</a>
+      <a href="#calculators" onclick="toggleMobile()">Calculators</a>
+      <a href="#study" onclick="toggleMobile()">Study Materials</a>
+      <a href="#community" onclick="toggleMobile()">Community</a>
+      <a href="#about" onclick="toggleMobile()">About Us</a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow"><span class="pulse"></span> Complete electronics learning platform</div>
+          <h1><span class="gradient-text">Explore the World of Electronics.</span></h1>
+          <p>From your first electronic component to advanced engineering innovations, discover everything you need to learn, experiment and build.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#learn">Start Learning</a>
+            <a class="btn ghost" href="#components">Explore Components</a>
+          </div>
+          <div class="proof">
+            <span><strong>3 learning levels</strong> beginner to advanced</span>
+            <span><strong>22 component categories</strong> with safe datasheet policy</span>
+            <span><strong>10 calculators</strong> planned, core tools live in this demo</span>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Animated electronics circuit interface">
+          <div class="circuit-board">
+            <svg viewBox="0 0 720 720" role="img" aria-label="Futuristic circuit board">
+              <defs>
+                <filter id="glow"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                <linearGradient id="wire" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#21e7ff"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+              </defs>
+              <rect width="720" height="720" fill="#061323"/>
+              <g stroke="rgba(33,231,255,.18)" stroke-width="1">
+                <path d="M0 90H720M0 180H720M0 270H720M0 360H720M0 450H720M0 540H720M0 630H720"/>
+                <path d="M90 0V720M180 0V720M270 0V720M360 0V720M450 0V720M540 0V720M630 0V720"/>
+              </g>
+              <g fill="none" stroke="url(#wire)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+                <path d="M120 120H270V245H360"/>
+                <path d="M600 130H470V250H360"/>
+                <path d="M110 580H250V470H360"/>
+                <path d="M610 590H485V470H360"/>
+                <path d="M360 245V470"/>
+                <path d="M250 360H110"/>
+                <path d="M470 360H610"/>
+              </g>
+              <g filter="url(#glow)">
+                <rect x="285" y="285" width="150" height="150" rx="28" fill="#08111f" stroke="#21e7ff" stroke-width="4"/>
+                <text x="360" y="354" text-anchor="middle" fill="#21e7ff" font-size="25" font-family="Space Grotesk" font-weight="700">ELEKSTRA</text>
+                <text x="360" y="385" text-anchor="middle" fill="#9fb2c8" font-size="16" font-family="Inter">AI Learning Core</text>
+              </g>
+              <g fill="#21e7ff" filter="url(#glow)">
+                <circle cx="120" cy="120" r="9"/><circle cx="600" cy="130" r="9"/><circle cx="110" cy="580" r="9"/><circle cx="610" cy="590" r="9"/><circle cx="110" cy="250" r="8"/><circle cx="610" cy="360" r="8"/>
+              </g>
+            </svg>
+          </div>
+          <div class="floating-card fc1"><strong>Component Search</strong><span>Resistor, ESP32, Op-Amp, Sensor</span></div>
+          <div class="floating-card fc2"><strong>Live Calculators</strong><span>Ohm’s Law, LED Resistor, Battery</span></div>
+          <div class="floating-card fc3"><strong>Project Builder</strong><span>Wiring, code, troubleshooting</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="components">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Search electronics components and tutorials.</h2>
+            <p>Find components, board lessons, projects, circuit diagrams and study materials from one global search system.</p>
+          </div>
+          <button class="btn ghost" onclick="openSearch()">Open global search</button>
+        </div>
+
+        <div class="search-shell">
+          <div class="search-row">
+            <input id="componentSearch" class="input" placeholder="Search resistor, LED, MOSFET, ESP32, voltage divider..." oninput="filterComponents()" />
+            <select id="componentCategory" class="input" onchange="filterComponents()">
+              <option value="all">All categories</option>
+              <option value="passive">Passive</option>
+              <option value="semiconductor">Semiconductor</option>
+              <option value="ic">ICs</option>
+              <option value="sensor">Sensors</option>
+              <option value="power">Power</option>
+            </select>
+            <button class="btn primary" onclick="filterComponents()">Search</button>
+          </div>
+          <div class="tabs" id="componentTabs">
+            <button class="tab active" onclick="setComponentTab('all',this)">All</button>
+            <button class="tab" onclick="setComponentTab('passive',this)">Passive</button>
+            <button class="tab" onclick="setComponentTab('semiconductor',this)">Semiconductor</button>
+            <button class="tab" onclick="setComponentTab('ic',this)">ICs</button>
+            <button class="tab" onclick="setComponentTab('sensor',this)">Sensors</button>
+            <button class="tab" onclick="setComponentTab('power',this)">Power</button>
+          </div>
+        </div>
+
+        <div id="componentGrid" class="grid grid-4" style="margin-top:20px"></div>
+      </div>
+    </section>
+
+    <section class="section" id="learn">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Electronics learning roadmap.</h2>
+            <p>Structured from absolute basics to advanced engineering concepts, with formulas, diagrams, examples, quizzes and related lessons.</p>
+          </div>
+        </div>
+        <div class="roadmap">
+          <div class="card">
+            <div class="step-num">01</div>
+            <h3>Beginner</h3>
+            <p>Electricity, voltage, current, resistance, Ohm’s law, power, AC, DC and circuit fundamentals.</p>
+            <div class="meta"><span class="pill">12 lessons</span><span class="pill">Quizzes</span><span class="pill">Examples</span></div>
+          </div>
+          <div class="card">
+            <div class="step-num">02</div>
+            <h3>Intermediate</h3>
+            <p>Analog electronics, digital electronics, semiconductor devices, amplifiers, oscillators and logic gates.</p>
+            <div class="meta"><span class="pill">18 lessons</span><span class="pill">Circuit practice</span><span class="pill">Formulas</span></div>
+          </div>
+          <div class="card">
+            <div class="step-num">03</div>
+            <h3>Advanced</h3>
+            <p>Embedded systems, IoT, PCB design, FPGA, robotics, power electronics and industrial automation.</p>
+            <div class="meta"><span class="pill">24 lessons</span><span class="pill">Projects</span><span class="pill">Career path</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="boards">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Arduino and microcontroller academy.</h2>
+            <p>Board introductions, pin descriptions, power rules, communication interfaces, programming environments, errors and project libraries.</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="card board-card"><div><div class="chip"></div><h3>Arduino Uno</h3><p>Beginner-friendly ATmega328P board path with GPIO, ADC, PWM and serial basics.</p></div><button class="btn ghost" onclick="openBoard('Arduino Uno')">View board guide</button></div>
+          <div class="card board-card"><div><div class="chip"></div><h3>ESP32</h3><p>Wi-Fi and Bluetooth microcontroller learning path for IoT projects and sensors.</p></div><button class="btn ghost" onclick="openBoard('ESP32')">View board guide</button></div>
+          <div class="card board-card"><div><div class="chip"></div><h3>STM32</h3><p>ARM Cortex-M development path for timers, interrupts, ADC, DMA and real-time control.</p></div><button class="btn ghost" onclick="openBoard('STM32')">View board guide</button></div>
+          <div class="card board-card"><div><div class="chip"></div><h3>Raspberry Pi</h3><p>Linux-based computing for automation, vision, dashboards and hardware control.</p></div><button class="btn ghost" onclick="openBoard('Raspberry Pi')">View board guide</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Trending electronics projects.</h2>
+            <p>Every project template includes objective, components, circuit diagram, connections, code where needed, output, troubleshooting and safety notes.</p>
+          </div>
+          <select id="projectFilter" class="input" style="max-width:230px" onchange="filterProjects()">
+            <option value="all">All difficulties</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div id="projectGrid" class="grid grid-2"></div>
+      </div>
+    </section>
+
+    <section class="section" id="calculators">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Electronics calculators.</h2>
+            <p>Working tools with validation, formulas and clear output. This prototype includes Ohm’s Law, LED resistor and battery runtime calculators.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tabs">
+            <button class="tab active" onclick="switchCalc('ohm',this)">Ohm’s Law</button>
+            <button class="tab" onclick="switchCalc('led',this)">LED Resistor</button>
+            <button class="tab" onclick="switchCalc('battery',this)">Battery Runtime</button>
+          </div>
+
+          <div id="calcOhm" class="calc-box" style="margin-top:18px">
+            <div>
+              <input id="ohmV" class="input" type="number" placeholder="Voltage V" oninput="calcOhm()" style="margin-bottom:10px">
+              <input id="ohmI" class="input" type="number" placeholder="Current A" oninput="calcOhm()" style="margin-bottom:10px">
+              <input id="ohmR" class="input" type="number" placeholder="Resistance Ω" oninput="calcOhm()">
+              <p class="tiny">Enter any two values. The missing value will be calculated.</p>
+            </div>
+            <div class="result"><strong>Formula</strong><div class="big" id="ohmResult">V = I × R</div><p id="ohmExplain">Waiting for two valid inputs.</p></div>
+          </div>
+
+          <div id="calcLed" class="calc-box" style="margin-top:18px;display:none">
+            <div>
+              <input id="ledVs" class="input" type="number" placeholder="Supply voltage V" oninput="calcLed()" style="margin-bottom:10px">
+              <input id="ledVf" class="input" type="number" placeholder="LED forward voltage V" oninput="calcLed()" style="margin-bottom:10px">
+              <input id="ledI" class="input" type="number" placeholder="LED current mA" oninput="calcLed()">
+            </div>
+            <div class="result"><strong>Formula</strong><div class="big" id="ledResult">R = (Vs − Vf) / I</div><p id="ledExplain">Use current in amperes internally. Example: 20 mA = 0.02 A.</p></div>
+          </div>
+
+          <div id="calcBattery" class="calc-box" style="margin-top:18px;display:none">
+            <div>
+              <input id="batCap" class="input" type="number" placeholder="Battery capacity mAh" oninput="calcBattery()" style="margin-bottom:10px">
+              <input id="batLoad" class="input" type="number" placeholder="Load current mA" oninput="calcBattery()" style="margin-bottom:10px">
+              <input id="batEff" class="input" type="number" placeholder="Efficiency % e.g. 85" oninput="calcBattery()">
+            </div>
+            <div class="result"><strong>Formula</strong><div class="big" id="batResult">Runtime = Capacity / Load</div><p id="batExplain">Efficiency adjusts the ideal runtime.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="circuits">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Circuit diagrams library.</h2>
+            <p>Searchable diagram categories for basic circuits, power supplies, amplifiers, oscillators, Arduino, sensors, logic and instrumentation.</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12h5l2-4 3 8 2-4h4" stroke="#00131f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Basic circuits</h3><p>LED, switch, divider, transistor driver and protection circuits.</p><button class="btn ghost" onclick="openLibrary('Basic Circuit Diagrams')">Preview library</button></div>
+          <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 21V3m10 18V3M4 7h6M4 17h6m4-5h6" stroke="#00131f" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Power supply</h3><p>Rectifier, regulator, buck, boost and battery charging circuits.</p><button class="btn ghost" onclick="openLibrary('Power Supply Circuits')">Preview library</button></div>
+          <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 17 12 7l7 10H5Z" stroke="#00131f" stroke-width="2" stroke-linejoin="round"/></svg></div><h3>Amplifiers</h3><p>Common emitter, op-amp, audio and instrumentation amplifier circuits.</p><button class="btn ghost" onclick="openLibrary('Amplifier Circuits')">Preview library</button></div>
+          <div class="card"><div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 12c2.2-5 4.4-5 6.6 0s4.4 5 6.6 0S21.8 7 24 12" stroke="#00131f" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Oscillators</h3><p>555 timer, RC, LC, crystal and waveform generator circuits.</p><button class="btn ghost" onclick="openLibrary('Oscillator Circuits')">Preview library</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lab">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Electronics lab and AI assistant.</h2>
+            <p>ELEKSTRA AI helps explain components, circuits, Arduino code, project ideas and calculations. Technical answers must be checked against manufacturer datasheets and safe engineering practices.</p>
+          </div>
+        </div>
+        <div class="assistant">
+          <div class="card">
+            <h3>ELEKSTRA AI</h3>
+            <p>Ask a beginner-friendly electronics question. This demo responds with a safe learning explanation.</p>
+            <input id="aiQuestion" class="input" placeholder="Example: Why does an LED need a resistor?" onkeydown="if(event.key==='Enter')askAI()">
+            <button class="btn primary" style="margin-top:12px" onclick="askAI()">Ask ELEKSTRA AI</button>
+            <div class="divider"></div>
+            <p class="tiny">Disclaimer: AI-generated technical answers must be verified against manufacturer datasheets, measurements and safe engineering practices.</p>
+          </div>
+          <div class="chat" id="chatBox">
+            <div class="bubble ai">Hi, I’m ELEKSTRA AI. Ask me about components, circuits, Arduino code or troubleshooting.</div>
+            <div class="bubble user">Why does an LED need a resistor?</div>
+            <div class="bubble ai">An LED has very low resistance after it starts conducting. A series resistor limits current so the LED and power source stay safe. The basic formula is R = (Supply Voltage − LED Forward Voltage) / LED Current.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pcb">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>PCB design and simulation.</h2>
+            <p>Learn schematic design, layout, footprints, routing, Gerber files, fabrication, simulation, testing and debugging.</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><div class="step-num">01</div><h3>Schematic design</h3><p>Symbols, nets, power rails, ERC checks and clear documentation.</p></div>
+          <div class="card"><div class="step-num">02</div><h3>PCB layout</h3><p>Placement, routing, ground return paths, decoupling and manufacturability.</p></div>
+          <div class="card"><div class="step-num">03</div><h3>Testing</h3><p>Continuity checks, power-up process, debugging signals and revision control.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="study">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Featured study materials.</h2>
+            <p>Organised notes by subject and academic level with authorised downloads, bookmarks and quizzes.</p>
+          </div>
+        </div>
+        <div class="grid grid-4">
+          <div class="card"><h3>Basic Electronics</h3><p>Voltage, current, resistance, power, AC/DC and simple circuits.</p><button class="btn ghost" onclick="openLibrary('Basic Electronics Study Materials')">Open syllabus</button></div>
+          <div class="card"><h3>Analog Electronics</h3><p>Diodes, BJTs, FETs, amplifiers, oscillators and filters.</p><button class="btn ghost" onclick="openLibrary('Analog Electronics Study Materials')">Open syllabus</button></div>
+          <div class="card"><h3>Digital Electronics</h3><p>Number systems, gates, combinational logic, flip-flops and counters.</p><button class="btn ghost" onclick="openLibrary('Digital Electronics Study Materials')">Open syllabus</button></div>
+          <div class="card"><h3>Embedded Systems</h3><p>Microcontrollers, interrupts, timers, buses, RTOS basics and IoT.</p><button class="btn ghost" onclick="openLibrary('Embedded Systems Study Materials')">Open syllabus</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="career">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Career and opportunities.</h2>
+            <p>Learning paths for electronics technician, embedded engineer, PCB designer, IoT developer, automation engineer and instrumentation engineer.</p>
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="card"><h3>Embedded Engineer</h3><p>Master C/C++, microcontrollers, protocols, debugging and real-time hardware control.</p><div class="meta"><span class="pill">C</span><span class="pill">STM32</span><span class="pill">RTOS</span></div></div>
+          <div class="card"><h3>PCB Designer</h3><p>Build practical skills in schematic capture, stackups, routing and manufacturing outputs.</p><div class="meta"><span class="pill">KiCad</span><span class="pill">Altium</span><span class="pill">DFM</span></div></div>
+          <div class="card"><h3>Instrumentation Engineer</h3><p>Study sensors, transmitters, calibration, signal conditioning and industrial systems.</p><div class="meta"><span class="pill">Sensors</span><span class="pill">PLC</span><span class="pill">Control</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="community">
+      <div class="wrap">
+        <div class="card" style="text-align:center;padding:44px">
+          <h2>Build your electronics journey with ELEKSTRA.</h2>
+          <p style="max-width:720px;margin:14px auto 24px;color:var(--muted);line-height:1.7">Save components, bookmark lessons, track progress, store favourite projects, record quiz scores and build a personal electronics portfolio.</p>
+          <div class="hero-cta" style="justify-content:center;margin-top:0">
+            <button class="btn primary" onclick="openAuth('register')">Create free account</button>
+            <button class="btn ghost" onclick="openSearch()">Search the universe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="about">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="brand" href="#home"><span class="logo">E</span><span class="brand-text"><strong>ELEKSTRA</strong><span>Explore. Learn. Build. Innovate.</span></span></a>
+        <p style="margin-top:16px">Your complete electronics learning and innovation platform for beginners, students, engineers, hobbyists and professionals.</p>
+        <p style="margin-top:12px">ELEKSTRA – Explore. Learn. Build. Innovate.</p>
+      </div>
+      <div><h4>Platform</h4><a href="#learn">Learn Electronics</a><a href="#components">Components Library</a><a href="#projects">Projects Hub</a><a href="#calculators">Calculators</a></div>
+      <div><h4>Resources</h4><a href="#circuits">Circuit Diagrams</a><a href="#pcb">PCB Design</a><a href="#study">Study Materials</a><a href="#lab">ELEKSTRA AI</a></div>
+      <div><h4>Company</h4><a href="#about">About Us</a><a href="#career">Career</a><a href="#community">Community</a><a onclick="openLibrary('Contact Us')" href="javascript:void(0)">Contact Us</a></div>
+      <div><h4>Legal</h4><a onclick="openLibrary('Privacy Policy')" href="javascript:void(0)">Privacy Policy</a><a onclick="openLibrary('Terms and Conditions')" href="javascript:void(0)">Terms and Conditions</a><a onclick="openLibrary('Technical Disclaimer')" href="javascript:void(0)">Disclaimer</a><a href="#home">Social Media</a></div>
+    </div>
+    <div class="wrap" style="margin-top:34px;color:var(--muted);font-size:13px">© 2026 ELEKSTRA. Educational prototype. Technical specifications and datasheets must come from verified manufacturer sources.</div>
+  </footer>
+
+  <div id="searchModal" class="search-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2>Global Search</h2>
+        <button class="close" onclick="closeSearch()">×</button>
+      </div>
+      <input id="globalSearch" class="input" placeholder="Search components, tutorials, projects, boards, circuits..." oninput="runGlobalSearch()" autofocus>
+      <div id="globalResults" class="results"></div>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="modalTitle">Details</h2>
+        <button class="close" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div id="authModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h2 id="authTitle">Login</h2>
+        <button class="close" onclick="closeAuth()">×</button>
+      </div>
+      <div class="auth-grid">
+        <input class="input" placeholder="Full name">
+        <input class="input" placeholder="Email address">
+        <input class="input" placeholder="Password" type="password">
+        <select class="input">
+          <option>Student</option>
+          <option>Hobbyist</option>
+          <option>Engineer</option>
+          <option>Teacher</option>
+        </select>
+      </div>
+      <button class="btn primary" style="margin-top:14px;width:100%" onclick="authSuccess()">Continue</button>
+      <p class="tiny" style="margin-top:14px">Prototype action: in production this connects to secure Supabase authentication with saved components, bookmarked lessons, progress and quiz scores.</p>
+    </div>
+  </div>
+
+  <script>
+    const components = [
+      {name:"Resistor",cat:"passive",desc:"Limits current, divides voltage and sets bias conditions.",tags:["Ohm’s Law","Colour code","Passive"]},
+      {name:"Capacitor",cat:"passive",desc:"Stores electric charge and filters, couples or times signals.",tags:["RC","Filtering","Energy"]},
+      {name:"Inductor",cat:"passive",desc:"Stores energy in a magnetic field and supports filtering or power conversion.",tags:["Magnetics","Power","Filter"]},
+      {name:"Diode",cat:"semiconductor",desc:"Allows current mainly in one direction for rectification and protection.",tags:["Rectifier","Protection","PN junction"]},
+      {name:"LED",cat:"semiconductor",desc:"Light emitting diode used for indicators, displays and lighting.",tags:["Forward voltage","Current limit","Optical"]},
+      {name:"BJT Transistor",cat:"semiconductor",desc:"Current-controlled device for switching and amplification.",tags:["NPN","PNP","Amplifier"]},
+      {name:"MOSFET",cat:"semiconductor",desc:"Voltage-controlled switch widely used in power electronics.",tags:["Gate","Drain","Source"]},
+      {name:"555 Timer IC",cat:"ic",desc:"Classic timer IC for delays, oscillators and pulse generation.",tags:["Astable","Monostable","Timing"]},
+      {name:"Op-Amp",cat:"ic",desc:"High-gain differential amplifier for analog signal conditioning.",tags:["Gain","Feedback","Analog"]},
+      {name:"Logic Gates",cat:"ic",desc:"Digital building blocks including AND, OR, NOT, NAND and NOR.",tags:["Digital","Boolean","TTL/CMOS"]},
+      {name:"Temperature Sensor",cat:"sensor",desc:"Measures temperature using semiconductor, RTD or thermocouple principles.",tags:["Calibration","Signal conditioning","Instrumentation"]},
+      {name:"Relay",cat:"power",desc:"Electromechanical switch for isolating and controlling higher-power loads.",tags:["Coil","Contacts","Isolation"]}
+    ];
+    const projects = [
+      {title:"Automatic Night Lamp",level:"Beginner",desc:"LDR sensor controls an LED or relay based on ambient light."},
+      {title:"Arduino Temperature Monitor",level:"Beginner",desc:"Read a temperature sensor and show values on serial monitor or display."},
+      {title:"ESP32 IoT Weather Station",level:"Intermediate",desc:"Collect sensor readings and send data to a cloud dashboard."},
+      {title:"Line Follower Robot",level:"Intermediate",desc:"IR sensors, motor driver and control logic for autonomous tracking."},
+      {title:"Digital Oscilloscope Frontend",level:"Advanced",desc:"Signal conditioning, ADC sampling and waveform display workflow."},
+      {title:"Smart Energy Monitor",level:"Advanced",desc:"Measure current, voltage and power with isolation and safety guidance."}
+    ];
+    const globalData = [
+      "Resistor colour code tutorial","Ohm’s Law calculator","Voltage divider calculator","Arduino Uno pinout","ESP32 Wi-Fi project","MOSFET gate resistor","Op-Amp amplifier basics","555 timer astable circuit","PCB routing tutorial","RTD sensor calibration","Thermocouple signal conditioning","Battery runtime estimator","Digital logic gates","Power supply circuits","Embedded systems roadmap"
+    ];
+    let activeComponentCat = "all";
+
+    function iconSvg(){
+      return '<svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M4 12h4m8 0h4M8 8v8h8V8H8Z" stroke="#00131f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    }
+    function renderComponents(list=components){
+      const grid=document.getElementById("componentGrid");
+      grid.innerHTML=list.map(c=>`
+        <div class="card">
+          <div class="icon">${iconSvg()}</div>
+          <h3>${c.name}</h3>
+          <p>${c.desc}</p>
+          <div class="meta">${c.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div>
+          <button class="btn ghost" style="margin-top:16px" onclick="openComponent('${c.name}')">Open component page</button>
+        </div>
+      `).join("");
+      if(!list.length) grid.innerHTML='<div class="card"><h3>No matching components</h3><p>Try another keyword or category.</p></div>';
+    }
+    function filterComponents(){
+      const q=document.getElementById("componentSearch").value.toLowerCase();
+      const select=document.getElementById("componentCategory").value;
+      const cat=select!=="all"?select:activeComponentCat;
+      const filtered=components.filter(c=>(cat==="all"||c.cat===cat) && (c.name.toLowerCase().includes(q)||c.desc.toLowerCase().includes(q)||c.tags.join(" ").toLowerCase().includes(q)));
+      renderComponents(filtered);
+    }
+    function setComponentTab(cat,el){
+      activeComponentCat=cat;
+      document.querySelectorAll("#componentTabs .tab").forEach(t=>t.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("componentCategory").value=cat;
+      filterComponents();
+    }
+    function renderProjects(list=projects){
+      document.getElementById("projectGrid").innerHTML=list.map(p=>`
+        <div class="card project">
+          <div class="project-art"></div>
+          <div>
+            <span class="pill">${p.level}</span>
+            <h3 style="margin-top:12px">${p.title}</h3>
+            <p>${p.desc}</p>
+            <button class="btn ghost" onclick="openProject('${p.title}','${p.level}')">View project template</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function filterProjects(){
+      const v=document.getElementById("projectFilter").value;
+      renderProjects(v==="all"?projects:projects.filter(p=>p.level===v));
+    }
+    function openComponent(name){
+      document.getElementById("modalTitle").textContent=name+" component page";
+      document.getElementById("modalBody").innerHTML=`
+        <p class="tiny">ELEKSTRA never displays invented electrical specifications or fake datasheet links. Values must be added from verified manufacturer datasheets or clearly labelled educational examples.</p>
+        <table class="table">
+          <tr><th>Section</th><th>Included content</th></tr>
+          <tr><td>Definition</td><td>Beginner-friendly and technical explanation.</td></tr>
+          <tr><td>Working principle</td><td>How the component behaves inside a circuit.</td></tr>
+          <tr><td>Construction and pins</td><td>Package, symbol, pin configuration and pin diagram fields.</td></tr>
+          <tr><td>Specifications</td><td>Datasheet-sourced ratings only.</td></tr>
+          <tr><td>Applications</td><td>Practical circuit examples, advantages and disadvantages.</td></tr>
+          <tr><td>Related content</td><td>Related components, tutorials and verified datasheet links.</td></tr>
+        </table>`;
+      document.getElementById("infoModal").classList.add("active");
+    }
+    function openProject(title,level){
+      document.getElementById("modalTitle").textContent=title;
+      document.getElementById("modalBody").innerHTML=`
+        <p><strong>Difficulty:</strong> ${level}</p>
+        <table class="table">
+          <tr><th>Project field</th><th>Status</th></tr>
+          <tr><td>Objective</td><td>Clear learning outcome and expected result.</td></tr>
+          <tr><td>Components required</td><td>Bill of materials with safe, non-fabricated specifications.</td></tr>
+          <tr><td>Circuit diagram</td><td>Diagram viewer with download only where permitted.</td></tr>
+          <tr><td>Connection instructions</td><td>Step-by-step wiring guidance.</td></tr>
+          <tr><td>Source code</td><td>Included when the project uses a programmable board.</td></tr>
+          <tr><td>Troubleshooting</td><td>Common errors, safety precautions and testing method.</td></tr>
+        </table>`;
+      document.getElementById("infoModal").classList.add("active");
+    }
+    function openBoard(name){
+      document.getElementById("modalTitle").textContent=name+" academy guide";
+      document.getElementById("modalBody").innerHTML=`
+        <p>This board page is structured for introduction, board image, pinout diagram, pin descriptions, specifications, power requirements, communication interfaces, programming environment, sample programs, practical applications and common errors.</p>
+        <div class="divider"></div>
+        <p><strong>Production note:</strong> board specifications and pinout diagrams should be populated from official board documentation or verified manufacturer resources.</p>`;
+      document.getElementById("infoModal").classList.add("active");
+    }
+    function openLibrary(title){
+      document.getElementById("modalTitle").textContent=title;
+      document.getElementById("modalBody").innerHTML=`
+        <p>This section is ready for database-driven content. In production, admins can add, edit, publish and delete tutorials, diagrams, notes, quizzes, projects and resources.</p>
+        <div class="divider"></div>
+        <p class="tiny">Downloads are shown only for authorised files. Technical resources must be verified before publication.</p>`;
+      document.getElementById("infoModal").classList.add("active");
+    }
+    function closeModal(){document.getElementById("infoModal").classList.remove("active")}
+    function openSearch(){
+      document.getElementById("searchModal").classList.add("active");
+      setTimeout(()=>document.getElementById("globalSearch").focus(),80);
+      runGlobalSearch();
+    }
+    function closeSearch(){document.getElementById("searchModal").classList.remove("active")}
+    function runGlobalSearch(){
+      const q=(document.getElementById("globalSearch").value||"").toLowerCase();
+      const results=globalData.filter(x=>!q||x.toLowerCase().includes(q));
+      document.getElementById("globalResults").innerHTML=results.map(r=>`<div class="result-row" onclick="openLibrary('${r}')"><strong>${r}</strong><br><span class="tiny">Matched in ELEKSTRA global search</span></div>`).join("") || '<p class="tiny">No results found.</p>';
+    }
+    function openAuth(type){
+      document.getElementById("authTitle").textContent=type==="login"?"Login to ELEKSTRA":"Create ELEKSTRA account";
+      document.getElementById("authModal").classList.add("active");
+    }
+    function closeAuth(){document.getElementById("authModal").classList.remove("active")}
+    function authSuccess(){
+      closeAuth();
+      document.getElementById("modalTitle").textContent="Account action completed";
+      document.getElementById("modalBody").innerHTML="<p>This prototype confirms the account flow. In the real website, this connects to Supabase authentication, user profiles, saved components, bookmarks, progress, quiz scores and download history.</p>";
+      document.getElementById("infoModal").classList.add("active");
+    }
+    function toggleMobile(){
+      const p=document.getElementById("mobilePanel");
+      p.style.display=p.style.display==="block"?"none":"block";
+    }
+    function switchCalc(type,el){
+      document.querySelectorAll("#calculators .tab").forEach(t=>t.classList.remove("active"));
+      el.classList.add("active");
+      document.getElementById("calcOhm").style.display=type==="ohm"?"grid":"none";
+      document.getElementById("calcLed").style.display=type==="led"?"grid":"none";
+      document.getElementById("calcBattery").style.display=type==="battery"?"grid":"none";
+    }
+    function calcOhm(){
+      const V=parseFloat(document.getElementById("ohmV").value);
+      const I=parseFloat(document.getElementById("ohmI").value);
+      const R=parseFloat(document.getElementById("ohmR").value);
+      let filled=[!isNaN(V),!isNaN(I),!isNaN(R)].filter(Boolean).length;
+      let res="V = I × R", exp="Enter any two values. The missing value will be calculated.";
+      if(filled>=2){
+        if(isNaN(V) && !isNaN(I) && !isNaN(R)){res=(I*R).toFixed(3)+" V"; exp=`Voltage = ${I} A × ${R} Ω`;}
+        else if(isNaN(I) && !isNaN(V) && !isNaN(R) && R!==0){res=(V/R).toFixed(6)+" A"; exp=`Current = ${V} V / ${R} Ω`;}
+        else if(isNaN(R) && !isNaN(V) && !isNaN(I) && I!==0){res=(V/I).toFixed(3)+" Ω"; exp=`Resistance = ${V} V / ${I} A`;}
+        else {exp="Clear one field to calculate it from the other two."}
+      }
+      document.getElementById("ohmResult").textContent=res;
+      document.getElementById("ohmExplain").textContent=exp;
+    }
+    function calcLed(){
+      const Vs=parseFloat(document.getElementById("ledVs").value);
+      const Vf=parseFloat(document.getElementById("ledVf").value);
+      const ImA=parseFloat(document.getElementById("ledI").value);
+      let res="R = (Vs − Vf) / I", exp="Enter supply voltage, LED forward voltage and LED current.";
+      if(!isNaN(Vs)&&!isNaN(Vf)&&!isNaN(ImA)&&ImA>0&&Vs>Vf){
+        const R=(Vs-Vf)/(ImA/1000);
+        res=Math.ceil(R)+" Ω";
+        exp=`R = (${Vs} V − ${Vf} V) / ${ImA/1000} A. Choose the next higher standard resistor value.`;
+      } else if(!isNaN(Vs)&&!isNaN(Vf)&&Vs<=Vf){exp="Supply voltage must be greater than LED forward voltage."}
+      document.getElementById("ledResult").textContent=res;
+      document.getElementById("ledExplain").textContent=exp;
+    }
+    function calcBattery(){
+      const cap=parseFloat(document.getElementById("batCap").value);
+      const load=parseFloat(document.getElementById("batLoad").value);
+      const eff=parseFloat(document.getElementById("batEff").value)||100;
+      let res="Runtime = Capacity / Load", exp="Enter capacity and load current.";
+      if(!isNaN(cap)&&!isNaN(load)&&load>0&&eff>0){
+        const hrs=(cap/load)*(eff/100);
+        res=hrs.toFixed(2)+" hours";
+        exp=`Runtime = ${cap} mAh / ${load} mA × ${eff}% efficiency.`;
+      }
+      document.getElementById("batResult").textContent=res;
+      document.getElementById("batExplain").textContent=exp;
+    }
+    function askAI(){
+      const q=document.getElementById("aiQuestion").value.trim();
+      if(!q)return;
+      const box=document.getElementById("chatBox");
+      box.innerHTML += `<div class="bubble user">${q.replace(/</g,"&lt;")}</div>`;
+      let ans="Start by identifying the component, checking the circuit connections, measuring supply voltage and comparing every rating against the correct manufacturer datasheet. For safe learning, test low-voltage circuits first and use a current-limited supply.";
+      if(q.toLowerCase().includes("led")) ans="An LED needs current limiting. Without a resistor or driver, current can rise quickly and damage the LED. Use R = (Supply Voltage − LED Forward Voltage) / LED Current, then choose the next higher standard resistor.";
+      if(q.toLowerCase().includes("arduino")) ans="For Arduino troubleshooting, check board selection, COM port, USB cable, power source, ground connection, pin number, library installation and serial monitor baud rate.";
+      if(q.toLowerCase().includes("mosfet")) ans="For a MOSFET switch, verify gate threshold is not the same as full turn-on voltage. Use a logic-level MOSFET for microcontrollers, add a gate resistor and pulldown, and check drain-source current and heat.";
+      box.innerHTML += `<div class="bubble ai">${ans}</div>`;
+      document.getElementById("aiQuestion").value="";
+      box.scrollTop=box.scrollHeight;
+    }
+    document.addEventListener("keydown",e=>{
+      if(e.key==="Escape"){closeModal();closeSearch();closeAuth();}
+    });
+    renderComponents();
+    renderProjects();
+    runGlobalSearch();
+  </script>
+</body>
+</html>
